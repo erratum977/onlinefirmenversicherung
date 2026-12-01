@@ -1,0 +1,424 @@
+/* Theme conversion (it-haftpflichtcheck.de, Variante D vom 23.11.2026): Basis technik-a "Fachportal hell" plus Conversion-Elemente aus dem CRO-Brief.
+   Weißer Kopf mit kräftiger Wortmarke, Marineblau als Hauptfarbe, Aktionsfarbe Kupferorange nur auf Buttons.
+   Humanistische Systemsans, Vergleichstabelle wie im Testmagazin (Text mit Zeichen statt Pillen), Tätigkeitswahl als ruhige Linkliste.
+   Keine Monospace, keine Verläufe, keine Schatten, keine Webfonts. Basis: satellit.css (unverändert). */
+:root{
+  --sans:Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif;
+  --bg:#FFFFFF;--surface:#FFFFFF;--tint:#F2F5F9;--ink:#18202E;--ink-2:#4A5262;--line:#DCE1E8;
+  --brand:#16325C;--action:#B4470B;--action-ink:#FFFFFF;
+  --head:var(--sans);--label:var(--sans);--body:var(--sans);
+  --radius:6px;--th-bg:#E9EEF5;--th-ink:#16325C;--sticky-bg:#FFFFFF;--feld-rand:#6B7484;
+  --fs:16.5px;--lh:1.55;--h-w:700;--hint-bg:var(--tint)
+}
+body{font-variant-numeric:tabular-nums}
+h1,h2,h3{color:var(--ink);letter-spacing:-.01em}
+h2{font-size:25px;line-height:1.2;margin-bottom:14px}
+section{padding:36px 0}
+
+/* Kopf: weiß, Wortmarke kräftig, schmale Marineleiste oben */
+.kopf{background:var(--surface);border-top:4px solid var(--brand);border-bottom:1px solid var(--line)}
+.kopf-zeile{min-height:64px}
+.marke{gap:10px;font:700 21px/1.1 var(--head);color:var(--brand);letter-spacing:-.015em}
+.monogramm{width:34px;height:34px;border-radius:7px;background:var(--brand);color:#fff;font:700 14px/1 var(--head);letter-spacing:0}
+.kopf .nav a{margin-left:24px;font-size:15.5px;color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.kopf .nav a:hover{border-bottom-color:var(--line)}
+.kopf .nav a[aria-current="page"]{font-weight:700;color:var(--brand);border-bottom-color:var(--brand)}
+
+/* Brotkrumen */
+.breadcrumb{font-size:14px;padding-top:16px}
+
+/* Einstieg */
+.hero{padding:22px 0 30px}
+.hero-grid{grid-template-columns:minmax(0,1fr) 380px;gap:48px}
+.eyebrow{font:600 15px/1.3 var(--sans);color:var(--brand);margin-bottom:8px}
+.hero h1{font-size:35px;line-height:1.15;max-width:30ch}
+.antwort-box{margin-top:16px;background:var(--tint);border-radius:var(--radius);padding:14px 20px}
+.antwort{font-size:17px;line-height:1.5}
+.stand{font-size:13.5px}
+.cta-row{margin-top:20px}
+.btn{border-radius:var(--radius);font:700 16px/1.2 var(--sans);padding:12px 22px;min-height:48px}
+
+/* Kennzahlen als ruhige Textzeile, keine Kachelreihe */
+.fakten{display:flex;flex-wrap:wrap;gap:4px 0;border:0;background:none;margin-top:14px;font-size:15px;color:var(--ink-2)}
+.fakten div{display:flex;gap:5px;padding:0;border:0}
+.fakten div+div::before{content:"\00B7";margin:0 10px;color:var(--ink-2)}
+.fakten dt{font:inherit;text-transform:none;letter-spacing:0;color:var(--ink-2)}
+.fakten dd{margin:0;font:700 15px/1.4 var(--sans);color:var(--ink)}
+
+/* Tätigkeitswahl: Linkliste statt Chip-Wolke */
+.panel{background:var(--tint);border:0;border-radius:8px;padding:16px 20px 8px}
+.panel-titel{font:700 17px/1.3 var(--sans);text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:6px}
+.chips{display:block}
+.chip{display:block;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:6px 0;font-size:14.5px;line-height:1.3;color:var(--brand);text-decoration:underline;text-decoration-color:rgba(22,50,92,.35);text-underline-offset:.2em}
+.chip:first-child{border-top:0}
+.chip:hover{background:none;text-decoration-color:var(--brand)}
+.chip.aktiv{background:none;color:var(--ink);font-weight:700;text-decoration:none;padding-left:12px;box-shadow:inset 3px 0 0 var(--brand)}
+
+/* Tabellen: Linien, kein Zebra, Zahlen rechtsbündig in Tabellenziffern */
+.werkzeug{margin-top:28px}
+.tabellen-stand{font-size:14px;line-height:1.45;margin-bottom:10px}
+.scroll{border:1px solid var(--line);border-radius:8px}
+table{font-size:15px}
+th,td{padding:11px 14px}
+thead th{font:700 13.5px/1.25 var(--sans);border-bottom:2px solid var(--brand);padding-top:9px;padding-bottom:9px}
+thead th a{text-decoration:none}
+tbody th{font-weight:700}
+.preistabelle .betrag{font:700 16.5px/1.2 var(--sans);color:var(--ink)}
+.preistabelle .auf-anfrage,.preistabelle .nicht-angeboten,.preistabelle .anfrage{font-style:normal;color:var(--ink-2)}
+.preistabelle .sb,.preistabelle .stand,table.vergleich .stand,table.daten .stand{font-size:12.5px}
+.preis-pflicht,.umfang{font-size:14px}
+.annahmen{background:var(--tint);border:0;border-radius:8px}
+.annahmen li::before{background:var(--brand)}
+
+/* Einordnung als Text mit Zeichen (Haken, Kreis, Fragezeichen), keine Pillen */
+.badge,.zustand{display:inline;border:0;border-radius:0;background:none;padding:0;font:15px/1.4 var(--sans);color:var(--ink)}
+.badge::before{display:inline-block;width:1.25em;font-weight:700;color:var(--brand)}
+.badge.b-ja{background:none;color:var(--ink)}
+.badge.b-ja::before{content:"\2713"}
+.badge.b-baustein{border:0;color:var(--ink)}
+.badge.b-baustein::before{content:"\25CB"}
+.badge.b-unbelegt{border:0;font-style:normal;color:var(--ink-2)}
+.badge.b-unbelegt::before{content:"?";color:var(--ink-2)}
+.badge.b-offen{color:var(--ink-2)}
+.badge.b-angabe{color:var(--ink)}
+.zustand.z-online{background:none;color:var(--ink);font-weight:700}
+table.vergleich td{font-size:15px}
+.fn{color:var(--ink-2)}
+table.vergleich tbody th a,.merkmal-liste h3 a{color:var(--brand)}
+
+/* Inhalte */
+.karten li{margin-bottom:14px}
+.hinweis{border-left-color:var(--brand);border-radius:0 var(--radius) var(--radius) 0}
+.lead{background:var(--tint);border:0;border-radius:10px}
+.makler{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.foto{border-radius:8px}
+.faq summary{font-size:17px}
+.faq summary::after{color:var(--brand)}
+.weiterlesen a,.link-liste a{color:var(--brand)}
+
+/* Fuß: Marineblau */
+footer{background:var(--brand);color:#D8E0EC;border-top:0;margin-top:0}
+footer .legal a,footer a{color:#FFFFFF}
+footer .datum{color:#D8E0EC}
+
+@media (max-width:640px){
+  .kopf-zeile{min-height:58px}
+  .marke{font-size:18px}
+  .monogramm{width:30px;height:30px;font-size:12.5px}
+  .kopf .nav a{margin-left:16px;font-size:14.5px}
+  .hero{padding:18px 0 24px}
+  .hero h1{font-size:26px}
+  .antwort{font-size:16px}
+  .antwort-box{padding:14px 16px}
+  .hero .container{display:flex;flex-direction:column}
+  .hero-grid{display:contents}
+  .fakten{display:none}
+  .hero-text{order:1}.hero .werkzeug{order:2}.hero .panel{order:3;margin-top:28px}
+  .preis-kompakt{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius);padding:10px 14px}
+  .preis-kompakt p:first-child{font-size:17px;font-weight:700}
+  .preis-kompakt .pk-tarif{font-weight:700}
+  th,td{padding:10px 12px}
+}
+
+/* ---------- Variante D "Conversion" (23.11.2026, CRO-Brief Teil 4) ---------- */
+/* Kopf: dauerhafter Rechner-Button rechts neben der Navigation [E17] */
+.kopf-zeile{gap:16px}
+.nav-rechner{flex:none;margin-left:8px;min-height:42px;padding:9px 16px;font-size:15px}
+.kopf .nav a{margin-left:18px;font-size:14.5px}
+.autor-zeile{margin-top:10px}
+/* Autorenzeile unter der Kurzantwort: Porträt 40 px, Name als Link (E1), Stand; der Stand in der Antwortbox wird dafür ausgeblendet [E6] */
+.antwort-stand{display:none}
+.autor-zeile{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;line-height:1.4;color:var(--ink-2);max-width:var(--measure)}
+.autor-foto{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none}
+.autor-zeile a{color:var(--ink);font-weight:700;text-decoration:none}
+.autor-zeile a:hover{text-decoration:underline}
+/* CTA-Box: Preisanker, Haupt-Button, Termin als Rahmen-Button, Vorbehalt [E5, E7, E28] */
+.cro-box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:center;margin-top:14px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius);padding:12px 16px;max-width:var(--measure)}
+.cro-frage{grid-column:1;font:700 14.5px/1.3 var(--sans);color:var(--ink-2)}
+.cro-preis{grid-column:1;font:700 27px/1.15 var(--sans);color:var(--ink);margin-top:2px}
+.cro-sub{grid-column:1;font-size:13px;line-height:1.4;color:var(--ink-2);margin-top:3px}
+.cro-cta{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.cro-cta .btn{white-space:nowrap}
+.cro-vorbehalt{grid-column:1/-1;font-size:12.5px;line-height:1.4;color:var(--ink-2);margin-top:8px}
+.cro-zwischen{margin:8px 0 20px}
+/* Startseite: Kontaktblock direkt nach der Preistabelle, Kennzahlenreihe entfällt [E12] */
+.seite-start .lead-sek{padding-top:28px}
+.seite-start .hero .cta-row{display:none}
+@media (max-width:640px){
+  .nav-rechner{display:none}
+  .kopf .nav a{margin-left:14px}
+  .cro-box{display:block;padding:12px 14px}
+  .cro-preis{font-size:24px}
+  .cro-cta{flex-direction:row;flex-wrap:wrap;margin-top:10px}
+  .cro-cta .btn-primary{width:100%}
+  .cro-cta .btn-ghost{flex:1 1 auto}
+  .cta-leiste.cta-leiste-3{grid-template-columns:1.25fr 1fr 1fr}
+  .cta-leiste.cta-leiste-3 .btn{padding:10px 6px;font-size:14px}
+  .antwort{font-size:15.5px}
+}
+
+/* =====================================================================
+   Runde 4 (01.12.2026): System in ENV-Farben für alle Satelliten.
+   Abgenommene Vorlagen: _design/_runde4-fable/*-env.html (Fable 5.2).
+   Farben aus _Ressourcen/Marke/env-marke-tokens.json. Schriften selbst gehostet (keine externen Ressourcen).
+   ===================================================================== */
+@font-face{font-family:"Lora";src:url(/assets/fonts/lora.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Lora";src:url(/assets/fonts/lora-italic-400.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/assets/fonts/ibm-plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/assets/fonts/ibm-plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/assets/fonts/ibm-plex-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{
+  --navy:#0B1F3A;--navy-tief:#071629;--navy-3:#1B3A66;--gold:#D4A24C;--on-dark:#FFFFFF;--on-dark-2:#B7C2D3;
+  --bg:#F6F4EE;--surface:#FFFFFF;--tint:#ECE9E0;--ink:#0B1F3A;--ink-2:#55627A;--line:#D8D3C6;
+  --brand:#0B1F3A;--action:#8F5B0A;--action-ink:#FFFFFF;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --head:var(--serif);--label:var(--sans);--body:var(--sans);
+  --radius:8px;--th-bg:#ECE9E0;--th-ink:#0B1F3A;--sticky-bg:#FFFFFF;--feld-rand:#7C8698;
+  --fs:17px;--lh:1.6;--h-w:500;--hint-bg:#FBFAF6;--measure:62ch
+}
+body{background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:0;color:var(--ink)}
+h2{font-size:32px;line-height:1.2;margin-bottom:16px}
+h3{font-family:var(--serif);font-size:20px;line-height:1.3}
+section{padding:64px 0}
+section+section{border-top:1px solid var(--line)}
+@media(max-width:767px){section{padding:48px 0}h2{font-size:26px}}
+
+/* Kopf: Navy, Wortmarke links, Menü rechtsbündig */
+.kopf{background:var(--navy);border-top:0;border-bottom:1px solid rgba(255,255,255,.14)}
+.kopf-zeile{min-height:64px}
+.marke{color:#fff;font:500 20px/1.1 var(--serif)}
+.marke .marke-name::after{content:".";color:var(--gold)}
+.monogramm{display:none}
+.kopf .nav{margin-left:auto}
+.kopf .nav a{color:var(--on-dark-2);text-decoration:none;border-bottom:0;font:400 15px/1 var(--sans);margin-left:24px}
+.kopf .nav a:hover,.kopf .nav a[aria-current="page"]{color:#fff;font-weight:500}
+.nav-rechner{margin-left:24px}
+
+/* Brotkrumen und Hero: eine dunkle Fläche */
+.breadcrumb{background:var(--navy);color:var(--on-dark-2);padding:24px 0 0}
+.breadcrumb a{color:#fff}
+.hero{background:var(--navy);color:#fff;padding:56px 0 72px;border:0}
+.hero h1{color:#fff;font:500 48px/1.15 var(--serif);max-width:16ch}
+.hero .eyebrow{display:none}
+.hero p,.hero .antwort,.hero .antwort-box,.hero li{color:#fff}
+.hero .antwort-box{background:transparent;border:0;padding:0}
+.hero .stand,.hero .antwort-stand,.hero .autor-zeile{color:var(--on-dark-2)}
+.hero .autor-zeile a{color:#fff}
+.hero a:not(.btn){color:#fff}
+@media(max-width:767px){.hero{padding:40px 0 48px}.hero h1{font-size:34px}}
+
+/* Preis-Box: weiße Karte, minimal */
+.cro-box{background:#fff;color:var(--ink);border:0;border-radius:var(--radius);box-shadow:0 16px 40px rgba(7,22,41,.28);padding:32px}
+.cro-box *{color:inherit}
+.cro-frage{font:500 20px/1.3 var(--serif);color:var(--ink)}
+.cro-preis{font:500 44px/1.1 var(--serif);color:var(--ink)}
+.cro-sub,.cro-vorbehalt{color:var(--ink-2);font-size:14px;line-height:20px}
+.cro-cta .btn{width:100%;min-height:48px}
+
+/* Knöpfe */
+.btn{border-radius:6px;font:600 16px/1 var(--sans);min-height:48px;padding:14px 24px}
+.btn-primary{background:var(--action);color:#fff;border:1px solid var(--action)}
+.btn-primary:hover{background:#74490A;border-color:#74490A}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero .btn-ghost,.cta-row .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+
+/* Inhalte */
+.karten li,.makler-karte,.panel,.lead .hinweis{background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+.lead{background:var(--tint)}
+.makler{background:var(--bg)}
+.foto,.autor-foto{border-radius:6px}
+.faq summary{font:500 17px/1.4 var(--sans)}
+.faq summary::after{color:var(--navy-3)}
+table{background:#fff}
+thead th{background:var(--th-bg);color:var(--th-ink)}
+
+/* Fußzeile: Navy tief, zwei Spalten Vergleichen und Ratgeber, Links untereinander */
+footer{background:var(--navy-tief);color:var(--on-dark-2);padding:56px 0 96px;border:0;font-size:14px;line-height:1.6}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.fuss-raster{display:grid;gap:40px;margin-bottom:40px}
+.fuss-wortmarke{font:500 20px/1.2 var(--serif);color:#fff;margin-bottom:12px}
+.fuss-wortmarke span{color:var(--gold)}
+.fuss-nav{display:grid;gap:32px;grid-template-columns:1fr 1fr}
+.fuss-titel{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14)}
+.fuss-spalte ul{list-style:none;margin:0;padding:0}
+.fuss-spalte li{margin:0 0 10px}
+.fuss-spalte a{font-size:15px}
+footer .legal{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+footer .datum{margin-top:16px;color:var(--on-dark-2)}
+@media(min-width:900px){.fuss-raster{grid-template-columns:5fr 7fr}}
+
+/* Handy-Leiste */
+.cta-leiste{background:#fff;border-top:1px solid var(--line)}
+
+/* Runde 4, Korrekturen nach erstem Rendering */
+.hero .cro-box,.hero .cro-box p,.hero .cro-box span{color:var(--ink)}
+.hero .cro-box .cro-sub,.hero .cro-box .cro-ab,.hero .cro-box .cro-jahr{color:var(--ink-2)}
+.hero .cro-box .btn-primary{color:#fff}
+.hero .cro-box .btn-ghost{color:var(--ink);border-color:var(--ink)}
+.cro-preis{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:8px 0}
+.cro-ab,.cro-jahr{font:400 16px/1 var(--sans)}
+.cro-cta{display:grid;gap:8px;margin-top:16px}
+.cro-fussnote{font-size:14px;line-height:20px;color:var(--on-dark-2);margin-top:16px;max-width:416px}
+.cro-wrap{margin-top:32px}
+.hero .panel,.hero .panel *{color:var(--ink)}
+@media(min-width:1024px){
+  .hero .hero-grid,.hero .hero-einfach{display:block}
+  .hero .hero-text{display:grid;grid-template-columns:minmax(0,1fr) 416px;column-gap:64px;align-items:start;max-width:none}
+  .hero .hero-text>*{grid-column:1}
+  .hero .hero-text>.cro-wrap{grid-column:2;grid-row:1 / span 8;margin-top:0}
+}
+/* Kopf am Handy: Menü zum Aufklappen, kein seitlich scrollendes Menü */
+.menu-mobil{display:none}
+@media(max-width:767px){
+  .kopf .nav,.nav-rechner{display:none}
+  .menu-mobil{display:block;margin-left:auto;position:relative}
+  .menu-mobil summary{list-style:none;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:10px 14px;font:500 15px/1 var(--sans);min-height:44px;display:flex;align-items:center}
+  .menu-mobil summary::-webkit-details-marker{display:none}
+  .menu-mobil nav{position:absolute;right:0;top:52px;z-index:30;background:var(--navy);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 0;min-width:220px;display:flex;flex-direction:column}
+  .menu-mobil nav a{color:#fff;text-decoration:none;padding:12px 20px;font:400 16px/1.2 var(--sans)}
+  .cta-leiste{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 16px}
+  .cta-leiste .btn{min-height:48px}
+}
+/* Runde 4, zweite Korrektur */
+.cro-box{display:block;border:0;border-left:0;max-width:none;margin-top:0;padding:32px}
+@media(max-width:767px){.cro-box{padding:24px}}
+.hero h1{text-wrap:balance;max-width:20ch;hyphens:manual}
+.scroll{position:relative;max-width:100%;overflow-x:auto}
+@media(max-width:767px){.hero h1{font-size:30px;line-height:1.2;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+/* Startseite: Hero nur H1, Antwort, Autorenzeile, Preis-Box (Vorlage Runde 4) */
+.hero .wahl-karte,.hero .wahl-karte *{color:var(--ink)}
+.cro-wrap{max-width:480px}
+@media(min-width:1024px){.hero .hero-text>.cro-wrap{max-width:none}}
+.hero .kosten-link a{color:#fff;font-weight:500}
+.hero details.gilt-auch{margin-top:16px;color:var(--on-dark-2)}
+.hero details.gilt-auch summary{cursor:pointer;color:#fff;min-height:44px;display:flex;align-items:center}
+/* Runde 4, Teil 2 (Startseite nach Vorlage) */
+html{scroll-padding-top:96px}
+@media(min-width:1024px){.kopf{position:sticky;top:0;z-index:20}}
+/* Kopf-Knopf: mit JS erst nach dem Hero, unsichtbar ohne Platzbedarf */
+.js-kopf .nav-rechner{max-width:0;min-width:0;margin-left:-16px;padding-left:0;padding-right:0;border-left-width:0;border-right-width:0;overflow:hidden;white-space:nowrap;visibility:hidden;opacity:0;transition:max-width .2s,margin-left .2s,padding .2s,opacity .2s,visibility .2s}
+.js-kopf .nav-rechner.is-on{max-width:220px;margin-left:8px;padding-left:16px;padding-right:16px;border-left-width:1px;border-right-width:1px;visibility:visible;opacity:1}
+/* Stimme im Hero, ohne Foto */
+.se-sterne,.hero .se-sterne{color:var(--gold);font-size:16px;line-height:24px;letter-spacing:2px;margin:0}
+.hero-stimme{margin:24px 0 0;padding:0 0 0 16px;border-left:2px solid var(--gold);max-width:544px}
+.hero-stimme blockquote{margin:8px 0 0;padding:0;border:0;background:none}
+.hero-stimme blockquote p{margin:0;font:italic 500 17px/1.55 var(--serif);color:#fff}
+.hero-stimme figcaption{margin-top:8px;font-size:14px;line-height:20px;color:var(--on-dark-2)}
+/* Abschnitte der Startseite */
+.se p,.se h2,.se h3,.se ul,.se ol,.se dl,.se dd,.se blockquote{margin:0}
+.se p{max-width:var(--measure)}
+.se blockquote{padding:0;border:0;background:none;font:italic 500 16px/24px var(--serif)}
+.se a:not(.btn){color:var(--ink)}
+.se-split,.se-band,.se-spalten{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.se .se-stack>*+*{margin-top:16px}
+.se .se-stack-s>*+*{margin-top:8px}
+.se .se-stack-xl>*+*{margin-top:32px}
+.se-antwort{font-weight:500}
+.se-klein{font-size:14px;line-height:20px;color:var(--ink-2)}
+.se-links{display:flex;flex-wrap:wrap;column-gap:24px}
+.se .se-stack>.se-links{margin-top:8px}
+.se-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.se-kopf{margin-bottom:32px}
+.se .se-kopf>*+*{margin-top:16px}
+.se-fuss{margin-top:24px}
+.se-karte{padding:24px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.se .se-karte>*+*{margin-top:16px}
+.se-karte p{max-width:none}
+.se-fakten>div{padding:16px 0;border-top:1px solid var(--line)}
+.se-fakten>div:last-child{padding-bottom:0}
+.se-fakten dt{font-weight:600}
+.se .se-fakten dd{margin-top:8px}
+.se-frage{display:grid;gap:16px}
+.se .se-frage>*+*{margin-top:0}
+.se .se-bloecke>*+*{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.se .se-block>*+*{margin-top:8px}
+.se-spalte{padding-top:16px;border-top:2px solid var(--gold)}
+.se .se-spalte>*+*{margin-top:8px}
+.se-schritte{list-style:none;padding:0;border-top:1px solid var(--line)}
+.se-schritte>li{display:grid;grid-template-columns:48px minmax(0,1fr);padding:24px 0;border-bottom:1px solid var(--line)}
+.se-nr{color:var(--navy-3);font:600 24px/24px var(--serif)}
+.se-knoepfe{display:grid;gap:8px;margin-top:16px}
+.se-knoepfe-reihe{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.se-knoepfe-reihe .btn{flex:1 1 240px}
+.se-voll{display:flex;width:100%}
+/* Kostenband dunkel: Farben nur hier, die weiße Preiskarte im Hero bleibt unberührt */
+.se-dunkel{background:var(--navy);border-top:0}
+.se-dunkel+section{border-top:0}
+.se-dunkel h2,.se-dunkel p,.se-dunkel a:not(.btn){color:#fff}
+.se-dunkel .se-klein,.se-dunkel .se-preis span{color:var(--on-dark-2)}
+.se-dunkel .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.se-band-cta{max-width:416px}
+.se .se-band-cta .se-klein{margin-top:16px}
+.se-preis{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.se-preis b{font:500 36px/48px var(--serif)}
+/* Google-Stimmen: am Handy Wischreihe im eigenen Container */
+.se-stimmen{position:relative;list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:16px;padding:0 0 16px;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.se-stimme{position:relative;display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:8px;background:#fff;scroll-snap-align:start}
+.se .se-stimme>*+*{margin-top:16px}
+.se .se-stimme-von{margin-top:auto;padding-top:16px;font-size:14px;line-height:20px;color:var(--ink-2)}
+/* Makler-Karte: Porträt immer 3:4 */
+.se-makler-kopf{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;align-items:center}
+.se-foto{width:96px;height:auto;aspect-ratio:3 / 4;border-radius:6px;object-fit:cover}
+.se-makler-name{font:500 18px/24px var(--serif)}
+.se-kontakt a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+@media(max-width:767px){.se p,.se li,.se dd{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+@media(min-width:768px){
+  .se-antwort{font-size:18px;line-height:28px}
+  .se-karte{padding:32px}
+  .se-fakten>div{display:grid;grid-template-columns:176px minmax(0,1fr);column-gap:24px}
+  .se .se-fakten dd{margin-top:0}
+  .se-frage{grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+  .se-spalten{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .se-preis b{font-size:48px;line-height:56px}
+  .hero-stimme{padding-left:24px}
+}
+@media(min-width:1024px){
+  .se-split{grid-template-columns:minmax(0,416fr) minmax(0,640fr);column-gap:64px;align-items:start}
+  .se-split-rev{grid-template-columns:minmax(0,640fr) minmax(0,416fr)}
+  .se-band{grid-template-columns:minmax(0,640fr) minmax(0,416fr);column-gap:64px;align-items:center}
+  .se-stimmen{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:0;overflow:visible}
+}
+
+/* Runde 4, Teil 2B (Berufs- und Branchenseiten): Annahmen-Aufklapper und Hinweis im dunklen Hero */
+.hero details.beruf-annahmen{margin-top:8px;max-width:var(--measure);color:var(--on-dark-2)}
+.hero details.beruf-annahmen summary{cursor:pointer;color:#fff;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.hero details.beruf-annahmen p,.hero details.beruf-annahmen li{color:var(--on-dark-2);font-size:14px;line-height:20px}
+.hero details.beruf-annahmen ul{margin:8px 0 0;padding-left:20px}
+.hero details.beruf-annahmen li+li{margin-top:4px}
+.hero .hinweis.nur-anfrage{background:transparent;border:0;border-left:2px solid var(--gold);border-radius:0;padding:0 0 0 16px;margin-top:16px;color:#fff;max-width:var(--measure)}
+@media(max-width:767px){.hero details.beruf-annahmen li{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+
+/* Runde 4, Auftrag D */
+.nb{white-space:nowrap}
+/* Angebots-Box im Hero ohne Rechner */
+.cro-box .cro-satz{font-size:16px;line-height:24px;margin-top:8px}
+/* Fußnote unter der Preis-Box: Link zu den Annahmen */
+.cro-fussnote a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+/* Handy-Leiste: mit JS erst nach dem Hero */
+.js-leiste .cta-leiste{visibility:hidden;transform:translateY(100%);transition:transform .2s,visibility .2s}
+.js-leiste .cta-leiste.is-on{visibility:visible;transform:none}
+@media(prefers-reduced-motion:reduce){.js-leiste .cta-leiste,.js-kopf .nav-rechner{transition:none}}
+/* Kostenseiten: Annahmen als Aufklapper */
+.annahmen-klapp{margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.annahmen-klapp>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;font:600 16px/24px var(--sans);cursor:pointer;list-style:none}
+.annahmen-klapp>summary::-webkit-details-marker{display:none}
+.annahmen-klapp>summary::after{content:"+";flex:none;width:24px;color:var(--navy-3);font:400 24px/24px var(--sans);text-align:center;transition:transform .2s}
+.annahmen-klapp[open]>summary::after{transform:rotate(45deg)}
+.annahmen-klapp .annahmen{background:transparent;margin:0;padding:0 0 16px}
+.annahmen-klapp .annahmen h3{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}
+/* Kostenseiten: Beitragstabelle am Handy als Karten je Umsatz, am Desktop Tabelle */
+@media(max-width:639px){
+  .seite-kosten .scroll{border:0;border-radius:0;overflow:visible}
+  .seite-kosten .preistabelle,.seite-kosten .preistabelle tbody,.seite-kosten .preistabelle tr,.seite-kosten .preistabelle th,.seite-kosten .preistabelle td{display:block;width:auto;min-width:0;max-width:none;white-space:normal}
+  .seite-kosten .preistabelle{background:transparent}
+  .seite-kosten .preistabelle thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .seite-kosten .preistabelle tbody tr{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 16px}
+  .seite-kosten .preistabelle tbody th{position:static;left:auto;padding:0 0 12px;border:0;background:none;text-align:left;font:500 20px/24px var(--serif);color:var(--ink)}
+  .seite-kosten .preistabelle tbody th::before{content:attr(data-label) " ";font:400 14px/20px var(--sans);color:var(--ink-2)}
+  .seite-kosten .preistabelle td{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px;padding:10px 0;border:0;border-top:1px solid var(--line);text-align:right}
+  .seite-kosten .preistabelle td::before{content:attr(data-label);flex:1 1 50%;text-align:left;font-weight:500;color:var(--ink)}
+  .seite-kosten .preistabelle td .sb{flex-basis:100%;text-align:right}
+}
